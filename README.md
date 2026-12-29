@@ -32,9 +32,23 @@ npm run build
 npm run preview
 ```
 
+## Android APK (Capacitor)
+
+Download the pre-built APK from the [GitHub Releases](https://github.com/Mohammad3786/remindall/releases) page (`RemindAll-v1.0.0.apk`, Android 7.0+).
+
+To rebuild the APK locally:
+
+```bash
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
+
+The generated APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
 ## Tech Stack
 
-- **React 19 + TypeScript + Vite**
+- **React 19 + TypeScript + Vite + Capacitor 8 (Android)**
 - **Vanilla CSS** design system with CSS custom properties (Light & Dark themes)
 - **IndexedDB** local-first storage (no backend or login required)
 - **date-fns** & **lucide-react**
