@@ -1,0 +1,37 @@
+{
+  "name": "RemindAll — Reminders for Everything",
+  "short_name": "RemindAll",
+  "description": "Local-first universal reminder app with smart capture, recurring habits, persistent alerts, calendar view, voice input, and focus timer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F7F5",
+  "theme_color": "#0D9488",
+  "categories": ["productivity", "lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's Reminders",
+      "short_name": "Today",
+      "url": "/?view=today"
+    },
+    {
+      "name": "Calendar",
+      "short_name": "Calendar",
+      "url": "/?view=calendar"
+    },
+    {
+      "name": "Focus Timer",
+      "short_name": "Focus",
+      "url": "/?view=focus"
+    }
+  ]
+}
