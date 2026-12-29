@@ -5,7 +5,7 @@ import type {
   Reminder,
   ReminderList,
 } from '../types/reminder';
-import { DEFAULT_SETTINGS, createDefaultLists, createSeedReminders } from './seed';
+import { DEFAULT_SETTINGS, createDefaultLists } from './seed';
 
 const DB_NAME = 'remindall_db';
 const DB_VERSION = 1;
@@ -84,9 +84,17 @@ function writeMeta<T>(db: IDBDatabase, key: string, value: T): Promise<void> {
   });
 }
 
+function stripLegacyDemoReminders(items: Reminder[]): { cleaned: Reminder[]; removedAny: boolean } {
+  const cleaned = items.filter((r) => {
+    const legacy = r as Reminder & { isSample?: boolean };
+    return !legacy.isSample && !r.id.startsWith('sample_');
+  });
+  return { cleaned, removedAny: cleaned.length !== items.length };
+}
+
 export async function loadInitialState(): Promise<PersistedState> {
   const defaultState = (): PersistedState => ({
-    reminders: createSeedReminders(),
+    reminders: [],
     lists: createDefaultLists(),
     focusSessions: [],
     completionLog: [],
@@ -104,15 +112,20 @@ export async function loadInitialState(): Promise<PersistedState> {
     ]);
 
     if (!settings) {
-      const seeded = defaultState();
-      await saveFullState(seeded);
+      const initial = defaultState();
+      await saveFullState(initial);
       db.close();
-      return seeded;
+      return initial;
+    }
+
+    const { cleaned, removedAny } = stripLegacyDemoReminders(reminders);
+    if (removedAny) {
+      await replaceStore(db, 'reminders', cleaned);
     }
 
     db.close();
     return {
-      reminders,
+      reminders: cleaned,
       lists: lists.length ? lists : createDefaultLists(),
       focusSessions,
       completionLog,
@@ -123,22 +136,28 @@ export async function loadInitialState(): Promise<PersistedState> {
       const raw = localStorage.getItem(FALLBACK_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as PersistedState;
-        return {
+        const { cleaned, removedAny } = stripLegacyDemoReminders(parsed.reminders || []);
+        const next: PersistedState = {
           ...defaultState(),
           ...parsed,
+          reminders: cleaned,
           settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
         };
+        if (removedAny) {
+          localStorage.setItem(FALLBACK_KEY, JSON.stringify(next));
+        }
+        return next;
       }
     } catch {
       // ignore storage errors
     }
-    const seeded = defaultState();
+    const initial = defaultState();
     try {
-      localStorage.setItem(FALLBACK_KEY, JSON.stringify(seeded));
+      localStorage.setItem(FALLBACK_KEY, JSON.stringify(initial));
     } catch {
       // ignore storage errors
     }
-    return seeded;
+    return initial;
   }
 }
 

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Bell, Calendar, Download, Trash2, Upload, Volume2, X } from 'lucide-react';
+import { Bell, Calendar, Download, Upload, Volume2, X } from 'lucide-react';
 import type { AlertTone, AppSettings, ListIconName, ThemeMode } from '../types/reminder';
 import { playAlertTone } from '../utils/audio';
 import { ListIcon } from './ListIcon';
@@ -125,7 +125,6 @@ export function NewListModal({ open, onClose, onCreate }: NewListModalProps) {
 interface SettingsModalProps {
   open: boolean;
   settings: AppSettings;
-  hasSampleReminders: boolean;
   notificationPermission: NotificationPermission | 'unsupported';
   onClose: () => void;
   onUpdateSettings: (partial: Partial<AppSettings>) => void;
@@ -133,13 +132,11 @@ interface SettingsModalProps {
   onExportJson: () => void;
   onImportJson: (file: File) => void;
   onExportIcs: () => void;
-  onClearSamples: () => void;
 }
 
 export function SettingsModal({
   open,
   settings,
-  hasSampleReminders,
   notificationPermission,
   onClose,
   onUpdateSettings,
@@ -147,7 +144,6 @@ export function SettingsModal({
   onExportJson,
   onImportJson,
   onExportIcs,
-  onClearSamples,
 }: SettingsModalProps) {
   const fileRef = useRef<HTMLInputElement | null>(null);
 
@@ -272,18 +268,6 @@ export function SettingsModal({
               />
             </div>
           </div>
-
-          {hasSampleReminders && (
-            <div className="switch-row">
-              <div>
-                <div style={{ fontSize: 13, fontWeight: 600 }}>Sample Starter Reminders</div>
-                <div className="helper-text">Remove the demo reminders to start with a clean slate.</div>
-              </div>
-              <button type="button" className="btn btn-danger btn-sm" onClick={onClearSamples}>
-                <Trash2 size={13} /> Clear Samples
-              </button>
-            </div>
-          )}
         </div>
         <div className="modal-footer">
           <button type="button" className="btn btn-primary" onClick={onClose}>

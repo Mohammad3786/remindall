@@ -307,7 +307,7 @@ export default function App() {
           const lastMs = r.lastAlertedAt ? parseISO(r.lastAlertedAt).getTime() : 0;
           const intervalMs = Math.max(1, r.nagIntervalMinutes || 5) * 60_000;
           if (!lastMs || nowMs - lastMs >= intervalMs) {
-            // Only nag automatically for reminders due within the last 24h to avoid flooding old demos on load
+            // Only nag automatically for reminders due within the last 24h to avoid flooding stale items on load
             if (nowMs - dueMs <= 24 * 60 * 60_000) {
               const count = (nagCountsRef.current.get(r.id) || 0) + 1;
               nagCountsRef.current.set(r.id, count);
@@ -516,7 +516,6 @@ export default function App() {
       subtasks: orig.subtasks.map((s) => ({ ...s, id: createId('st'), completed: false })),
       createdAt: nowIso,
       updatedAt: nowIso,
-      isSample: false,
     };
     setReminders((prev) => [copy, ...prev]);
     setSelectedId(copy.id);
@@ -1230,7 +1229,6 @@ export default function App() {
       <SettingsModal
         open={settingsOpen}
         settings={settings}
-        hasSampleReminders={reminders.some((r) => r.isSample)}
         notificationPermission={notifPerm}
         onClose={() => setSettingsOpen(false)}
         onUpdateSettings={(partial) => setSettings((s) => ({ ...s, ...partial }))}
@@ -1238,10 +1236,6 @@ export default function App() {
         onExportJson={handleExportJson}
         onImportJson={handleImportJson}
         onExportIcs={handleExportAllIcs}
-        onClearSamples={() => {
-          setReminders((prev) => prev.filter((r) => !r.isSample));
-          showToast('Cleared sample reminders');
-        }}
       />
 
       <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />

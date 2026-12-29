@@ -50,7 +50,6 @@ export interface Reminder {
   completedAt: string | null; // ISO timestamp
   createdAt: string;
   updatedAt: string;
-  isSample?: boolean;
 }
 
 export type ListIconName =

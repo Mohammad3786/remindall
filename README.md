@@ -34,7 +34,7 @@ npm run preview
 
 ## Android APK (Capacitor)
 
-Download the pre-built APK directly from this repository: [RemindAll-v1.0.0.apk](https://github.com/Mohammad3786/remindall/raw/main/releases/RemindAll-v1.0.0.apk) (4.1 MB, Android 7.0+).
+Download the pre-built APK directly from this repository: [RemindAll-v1.0.1.apk](https://github.com/Mohammad3786/remindall/raw/main/releases/RemindAll-v1.0.1.apk) (4.1 MB, Android 7.0+).
 
 To rebuild the APK locally:
 
